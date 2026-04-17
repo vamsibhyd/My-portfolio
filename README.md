@@ -1,76 +1,98 @@
-<h2 align="center">
-  Portfolio Website - v2.0<br/>
-  <a href="https://soumyajit.vercel.app/" target="_blank">soumyajit.tech</a>
-</h2>
-<div align="center">
-  <img alt="Demo" src="./Images/readme-img1.png" />
-</div>
+# Portfolio (personal website)
 
-<br/>
+This repository contains a React-based personal portfolio website. It provides three main pages: Home, About and Projects. The site uses React Router for navigation and React-Bootstrap for responsive layout.
 
-<center>
+This README is written for your team — it explains how to run the site locally, where to update content, and recommended maintenance steps.
 
-[![forthebadge](https://forthebadge.com/images/badges/built-with-love.svg)](https://forthebadge.com) &nbsp;
-[![forthebadge](https://forthebadge.com/images/badges/made-with-javascript.svg)](https://forthebadge.com) &nbsp;
-[![forthebadge](https://forthebadge.com/images/badges/open-source.svg)](https://forthebadge.com) &nbsp;
-![GitHub Repo stars](https://img.shields.io/github/stars/soumyajit4419/Portfolio?color=red&logo=github&style=for-the-badge) &nbsp;
-![GitHub forks](https://img.shields.io/github/forks/soumyajit4419/Portfolio?color=red&logo=github&style=for-the-badge)
+## Quick start
 
-</center>
+Requirements: Node.js (>= 14) and npm installed.
 
-<h3 align="center">
-    🔹
-    <a href="https://github.com/soumyajit4419/Portfolio/issues">Report Bug</a> &nbsp; &nbsp;
-    🔹
-    <a href="https://github.com/soumyajit4419/Portfolio/issues">Request Feature</a>
-</h3>
+1. Install dependencies:
 
-## TL;DR
+```bash
+npm install
+```
 
-You can fork this repo to modify and make changes of your own. Please give me proper credit by linking back to [Soumyajit4419](https://github.com/soumyajit4419/Portfolio). Thanks!
+2. Run development server:
 
-## Built With
+```bash
+npm start
+```
 
-My personal portfolio <a href="https://soumyajit.vercel.app/" target="_blank">soumyajit.tech</a> which features some of my github projects as well as my resume and technical skills.<br/>
+Open http://localhost:3000. The app reloads automatically on file changes.
 
-This project was built using these technologies.
+3. Create production build:
 
-- React.js
-- Node.js
-- Express.js
-- CSS3
-- VsCode
-- Vercel
+```bash
+npm run build
+```
 
-## Features
+## Project overview
 
-**📖 Multi-Page Layout**
+- Framework: React (Create React App)
+- Styling: React-Bootstrap + custom CSS in `src/style.css` and `src/App.css`
+- Routing: `react-router-dom` (v6)
+- Main pages: Home (`/`), Projects (`/project`), About (`/about`)
 
-**🎨 Styled with React-Bootstrap and Css with easy to customize colors**
+### Important files / locations
 
-**📱 Fully Responsive**
+- `src/App.js` — top-level router and page layout (Navbar + Footer + Routes)
+- `src/components/Navbar.js` — navigation bar (links and GitHub button)
+- `src/components/Home/` — `Home.js`, `Home2.js`, `Type.js` (hero + intro + typewriter)
+- `src/components/About/` — `About.js`, `AboutCard.js`, `Techstack.js`, `Toolstack.js`, `Github.js`
+- `src/components/Projects/` — `Projects.js`, `ProjectCards.js` (project data currently in `Projects.js`)
+- `src/Assets/` — images, PDFs (resume), and project images
+- `public/` — static HTML, favicon, manifest
 
-## Getting Started
+## How to update content (edit checklist)
 
-Clone down this repository. You will need `node.js` and `git` installed globally on your machine.
+- Change display name in the hero: `src/components/Home/Home.js` (element with class `main-name`)
+- Edit typewriter subtitle: `src/components/Home/Type.js`
+- Edit bio / about card: `src/components/About/AboutCard.js`
+- Edit skills & tools: `src/components/About/Techstack.js` and `Toolstack.js`
+- Add / edit projects: `src/components/Projects/Projects.js` — each card uses `ProjectCards.js`. Update `title`, `description`, `ghLink`, `demoLink`, and `imgPath` here.
+- Replace images/resume: drop new files into `src/Assets/` and update component references.
+- Navbar links: update `src/components/Navbar.js`.
 
-## 🛠 Installation and Setup Instructions
+Tip: For easier maintenance, consider moving project objects into `src/data/projects.js` and mapping over them in `Projects.js`.
 
-1. Installation: `npm install`
+## Running and testing
 
-2. In the project directory, you can run: `npm start`
+- Dev server: `npm start` (development, hot reload)
+- Build: `npm run build` (production build)
+- Tests: `npm test` (CRA test runner)
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
-The page will reload if you make edits.
+## Deployment
 
-## Usage Instructions
+The project is a static React app. Recommended hosts:
 
-Open the project folder and Navigate to `/src/components/`. <br/>
-You will find all the components used and you can edit your information accordingly.
+- Vercel / Netlify — connect the Git repo and configure automatic deploys from the `main`/`master` branch.
+- GitHub Pages — can host the `build/` output (requires minor config changes).
 
-### Show your support
+When deploying to a subpath, ensure `homepage` is set in `package.json` or adjust asset paths.
 
-Give a ⭐ if you like this website!
+## Notes & troubleshooting
 
-<a href="https://www.buymeacoffee.com/soumyajit4419" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-violet.png" alt="Buy Me A Coffee" height= "60px" width= "217px" ></a>
+- Optional helper components: `src/components/Particle.js` (background particles), `src/components/Pre.js` (preloader), and `src/components/ScrollToTop.js`. If you remove these files, remove their imports from pages and `App.js` to avoid runtime errors.
+- If you see build/runtime errors after deletes or renames, run a global search for the symbol name to find remaining imports.
+
+Common fixes:
+- "Module not found": check import paths and letter casing (macOS is case-preserving but Linux hosts are case-sensitive).
+- Dev server hangs or crashes: stop (`Ctrl+C`) and restart `npm start` after fixing code.
+
+## Recommended next tasks (suggestions I can implement)
+
+1. Refactor projects into a data file (`src/data/projects.js`) so non-devs can add items without touching JSX.
+2. Centralize personal metadata into `src/data/siteConfig.js` (name, social links, resume path).
+3. Add a short CONTRIBUTING.md and an edit-ready `README_TEAM.md` with the exact edit checklist.
+
+If you want, I can implement any of the above. Tell me which one to start with.
+
+## Contact
+
+If you need help updating content or setting up deployment, tell me what to change and I can make the edits.
+
+---
+
+Generated/updated for this workspace on 2026-04-16.

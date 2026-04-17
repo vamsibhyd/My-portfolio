@@ -8,37 +8,45 @@ function AboutCard() {
       <Card.Body>
         <blockquote className="blockquote mb-0">
           <p style={{ textAlign: "justify" }}>
-            Hi everyone! I’m <span className="purple">Soumyajit Behera</span>{" "}
-            from <span className="purple">Bhubaneswar, India</span>.
-            <br />
-            I’m currently working as a{" "}
-            <span className="purple">Software Developer</span> at{" "}
-            <span className="purple">Juspay</span>.
-            <br />I hold an Integrated M.Sc. (IMSc) in{" "}
-            <span className="purple">Mathematics and Computing</span> from{" "}
-            <span className="purple">BIT Mesra</span>.
-            <br />
-            <br />
-            Outside of coding, I love engaging in activities that keep me
-            creative and inspired:
-          </p>
+  Hi everyone! I’m <span className="purple">Bolla Vamsi</span>{" "}
+  from <span className="purple">Hyderabad, India</span>.
+  <br />
+  I’m currently working as a{" "}
+  <span className="purple">Associate Software Engineer</span>.
+  <br />
+  I completed my <span className="purple">B.Tech</span> from{" "}
+  <span className="purple">Keshav Memorial Engineering College</span>.
+  <br />
+  I specialize in{" "}
+  <span className="purple">Java, C, MySQL, HTML, and CSS</span>, and I enjoy
+  building efficient and scalable applications.
+  <br />
+  I have also completed an internship at{" "}
+  <span className="purple">Teleparadigm Network Ltd</span>, where I worked on
+  developing an intelligent chess engine using{" "}
+  <span className="purple">Minimax with Alpha-Beta Pruning</span>.
+  <br />
+  <br />
+  Outside of coding, I enjoy exploring new technologies, working on personal
+  projects, and improving my problem-solving skills.
+</p>
 
           <ul>
             <li className="about-activity">
               <ImPointRight /> Playing Games 🎮
             </li>
             <li className="about-activity">
-              <ImPointRight /> Writing Tech Blogs ✍️
+              <ImPointRight /> Reading Novels
             </li>
             <li className="about-activity">
-              <ImPointRight /> Traveling and Exploring New Places 🌍
+              <ImPointRight /> Travelling
             </li>
           </ul>
 
           <p style={{ color: "rgb(155 126 172)" }}>
             "Strive to build things that make a difference!"{" "}
           </p>
-          <footer className="blockquote-footer">Soumyajit</footer>
+          <footer className="blockquote-footer">Vamsi</footer>
         </blockquote>
       </Card.Body>
     </Card>
